@@ -1,13 +1,19 @@
 from sqlalchemy import create_engine,text
 import pandas as pd
+from logger import log_event
 import os 
 
 
 class Dal:
 
     def __init__(self):
-        db_url = os.getenv("DB_URL")
-        self.engine = create_engine(db_url)
+        try:
+            db_url = os.getenv("DB_URL")
+            self.engine = create_engine(db_url)
+            log_event("info","connect to db")
+        except Exception as e:
+            log_event("error","connected to db faild")
+            raise e
 
     #1
     def get_all_target_with_priorty_1_or_2(self):

@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-def get_coords_and_show_graph(coords):
+def get_coords_and_create_image(coords):
     if len(coords) == 1:
         x,y = coords[0]
         plt.plot(x, y, marker='o', color='red', markersize=8, label='Point')
@@ -13,7 +13,9 @@ def get_coords_and_show_graph(coords):
     plt.title("movment of entity")
     plt.xlabel("lat")
     plt.ylabel("lon")
-    plt.savefig("coords.png")
+    path_image = "coords.png"
+    plt.savefig(path_image)
+    return path_image
 
 
     
