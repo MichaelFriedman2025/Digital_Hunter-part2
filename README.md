@@ -2,27 +2,10 @@
 
 ## Setup
 
-### 1. Start MySQL with pre-loaded data
+### Start MySQL and the app
 
 ```bash
 docker compose -f docker-compose.db.yml up -d
 ```
 
-### 2. Connection details to the DB
-```json
-{
-  "host": "localhost",
-  "port": 3306,
-  "user": "root",
-  "password": "root",
-  "database": "digital_hunter"
-}
-```
-
-## Files you get
-
-| File | Description                               |
-|------|-------------------------------------------|
-| `docker-compose.db.yml` | MySQL with pre-loaded data |
-| `db/dump.sql` | Database dump (auto-loaded on first start) |
-| `requirements.txt` | Python dependencies                       |
+There is an app folder here that aims to provide access via Swagger to people who could test common queries on the data we have.
