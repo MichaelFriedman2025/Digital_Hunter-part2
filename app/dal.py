@@ -1,11 +1,12 @@
 from sqlalchemy import create_engine,text
 import pandas as pd
+import os 
 
 
 class Dal:
 
     def __init__(self):
-        db_url = "mysql+pymysql://root:root@localhost/digital_hunter"
+        db_url = os.getenv("DB_URL")
         self.engine = create_engine(db_url)
 
     #1
@@ -13,7 +14,7 @@ class Dal:
         with self.engine.connect() as conn:
             query = "SELECT entity_id,target_name,priority_level from targets where priority_level = 1 or priority_level = 2"
             df = pd.read_sql(query,conn)
-            print(df)
+            return df.to_dict("records")
     
     #2
     def get_the_count_of_signal_type(self):
@@ -50,7 +51,7 @@ class Dal:
             return df.to_dict("records")
     
     #5
-    def doing_vizualizetion_of_targat_movment_by_id(self,entity_id):
+    def targat_movment_by_id(self,entity_id):
         with self.engine.connect() as conn:
             query = text("SELECT reported_lat,reported_lon FROM intel_signals where entity_id =:entity_id ORDER BY timestamp")
             df = pd.read_sql(query,conn,params={"entity_id":entity_id})
@@ -59,8 +60,3 @@ class Dal:
             for i in dict_of_data["data"]:
                 list_of_tuples.append(tuple(i))
             return list_of_tuples
-        
-
-
-
-

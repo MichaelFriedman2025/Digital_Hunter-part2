@@ -13,4 +13,7 @@ def get_coords_and_show_graph(coords):
     plt.title("movment of entity")
     plt.xlabel("lat")
     plt.ylabel("lon")
-    plt.show()
+    plt.savefig("coords.png")
+
+
+    
